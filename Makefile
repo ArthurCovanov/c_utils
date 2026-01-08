@@ -69,7 +69,7 @@ PC_FILE = $(TARGET).pc
 
 all: debug_static debug_dynamic
 
-pkgconfig:
+$(PC_FOLD)/$(PC_FILE):
 	#mkdir $(PC_FOLD)
 	printf "prefix=$(PREFIX)\n\
 	exec_prefix=\$${prefix}\n\
@@ -141,7 +141,7 @@ endif
 
 .PHONY:    all build rebuild install uninstall reinstall debug release debug_static debug_dynamic release_static release_dynamic clean
 
-build:     $(TARGET) pkgconfig
+build:     $(TARGET) $(PC_FOLD)/$(PC_FILE)
 rebuild:   clean build
 
 install:   build
