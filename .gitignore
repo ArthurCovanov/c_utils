@@ -23,6 +23,7 @@ src/brutal_launcher/resources/*.c
 **/*.a
 **/*.dll
 **/*.dll.a
+lib/**/*.pc
 
 # Builds
 bin/
