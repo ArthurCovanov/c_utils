@@ -144,7 +144,7 @@ endif
 build:     $(TARGET) $(PC_FOLD)/$(PC_FILE)
 rebuild:   clean build
 
-install:   build
+install:   all
 	mkdir -p $(DESTDIR)$(PREFIX)/$(LIBDIR)
 	mkdir -p $(DESTDIR)$(PREFIX)/$(INCDIR)/$(TARGET)
 	mkdir -p $(DESTDIR)$(PREFIX)/$(PKGDIR)
