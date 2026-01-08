@@ -70,7 +70,7 @@ PC_FILE = $(TARGET).pc
 all: debug_static debug_dynamic
 
 $(PC_FOLD)/$(PC_FILE):
-	#mkdir $(PC_FOLD)
+	mkdir -p $(PC_FOLD)
 	printf "prefix=$(PREFIX)\n\
 	exec_prefix=\$${prefix}\n\
 	libdir=\$${prefix}/$(LIBDIR)\n\
