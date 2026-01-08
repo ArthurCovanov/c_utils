@@ -1,0 +1,32 @@
+# System files
+.DS_Store  # macOS
+Thumbs.db  # Windows
+
+# Executables
+*.exe
+**/*.exe
+
+#IDE file
+*.geany
+*.geanyprj
+*.tags
+
+# Objects files
+**/*.o
+
+# GTK uid builded resources files
+**/*.mo
+src/brutal_launcher/resources/*.c
+
+# Lib files
+# lib/
+**/*.a
+**/*.dll
+**/*.dll.a
+
+# Builds
+bin/
+
+# Assets
+assets/audio/music/*
+assets/shaders/*
