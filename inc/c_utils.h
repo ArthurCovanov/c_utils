@@ -18,6 +18,9 @@
 // 
 // If you care about the technicalities, they are listed in section 7.5 of the C++03 standard, here is a brief summary (with emphasis on extern "C"):*
 
+#include "c_utils/IO_utils.h"
+#include "c_utils/string_utils.h"
+
 #ifdef __cplusplus
 extern "C"
 {
@@ -33,9 +36,6 @@ extern "C"
 // - at most one function with a particular name can have "C" linkage (regardless of namespace)
 // - See Richard's comment: 'static' inside 'extern "C"' is valid; an entity so declared has internal linkage, and so does not have a language linkage
 // - Linkage from C++ to objects defined in other languages and to objects defined in C++ from other languages is implementation-defined and language-dependent. Only where the object layout strategies of two language implementations are similar enough can such linkage be achieved*/
-
-#include "c_utils/IO_utils.h"
-#include "c_utils/string_utils.h"
 
 #ifdef __cplusplus
 }

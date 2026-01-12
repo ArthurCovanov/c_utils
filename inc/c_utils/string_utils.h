@@ -15,16 +15,18 @@
 #	else
 #		define PRINT_SIZE_T PRIu32
 #	endif
-
-	#ifdef C_UTILS_EXPORTS
-		#define C_UTILS_API __declspec(dllexport)
-	#else
-		#define C_UTILS_API __declspec(dllimport)
-	#endif
+#	ifdef DYNAMIC_API_COMPILATION
+#		ifdef C_UTILS_EXPORTS
+#			define C_UTILS_API __declspec(dllexport)
+#		else
+#			define C_UTILS_API __declspec(dllimport)
+#		endif
+#	else
+#		define C_UTILS_API 
+#	endif
 #else
 #	define PRINT_SIZE_T "zu"
-
-	#define C_UTILS_API __attribute__((visibility("default")))
+#	define C_UTILS_API __attribute__((visibility("default")))
 #endif
 
 #ifdef __cplusplus

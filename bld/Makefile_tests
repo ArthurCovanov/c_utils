@@ -1,0 +1,42 @@
+TST_SDIR	= tst
+TST_ODIR	= $(ODIR)/tst
+TST_TDIR	= $(TDIR)/tst
+
+PKGCMD   = pkg-config --dont-define-prefix
+PKGLOCAL = /usr/local/pkgconfig
+
+PKGCLIBS_LOCAL =  -Wl,-Bstatic `PKG_CONFIG_PATH=${PKGLOCAL} ${PKGCMD} --libs c_utils`
+PKGCCFLAGS_CATCH2 = `PKG_CONFIG_PATH=${PKGLOCAL} ${PKGCMD} --cflags catch2`
+PKGCLIBS_CATCH2   = -Wl,-Bstatic `PKG_CONFIG_PATH=${PKGLOCAL} ${PKGCMD} --libs catch2`
+
+TSTMAIN	= $(TST_ODIR)/000_test_main.o
+TESTS	= $(TST_ODIR)/001_test_string_utils.o
+TEST	= $(TST_TDIR)/test.exe
+
+
+$(TST_ODIR)/000_test_main.o: $(TST_SDIR)/000_test_main.cpp
+	mkdir -p $(TST_ODIR)
+	$(GPP) -o $@ -c $^ -I $(IDIR) $(PKGCCFLAGS_CATCH2)
+
+$(TST_ODIR)/001_test_string_utils.o: $(TST_SDIR)/001_test_string_utils.cpp
+	mkdir -p $(TST_ODIR)
+	$(GPP) -o $@ -c $^ -I $(IDIR) $(PKGCCFLAGS_CATCH2)
+
+$(TEST): $(TESTS) $(C_UTILS_OBJS) $(VULKAN_UTILS_OBJS)# $(LAUNCHER_OBJS) $(ENGINE_OBJS)
+	mkdir -p $(TST_TDIR)
+	$(GPP) -I $(IDIR) -o $@ $(TST_ODIR)/*.o -L $(LDIR) $(PKGCLIBS) $(PKGCLIBS_LOCAL) $(PKGCLIBS_CATCH2)
+
+
+test: $(TEST)
+	$(TEST) --success --order lex
+
+clean_tests:
+	#rm -rf $(TST_ODIR)
+	rm -f tst/*.png
+	mkdir -p $(TST_ODIR)
+	find $(TST_ODIR) -name "*.o" -not -name "$(TSTMAIN)" -exec rm {} +
+	rm -f tst/*.exe
+
+clean_all_tests:
+	rm -rf $(TST_ODIR)
+	mkdir -p $(TST_ODIR)
