@@ -1,14 +1,51 @@
-/*************************************/
-/* Name        : tst.h           */
-/* Author      : Arthur Covanov      */
-/* Version     : 0.1                 */
-/* Copyright   : GPL                 */
-/* Description : Usefull tools for C */
-/*************************************/
+/**
+ * @file    tst.h
+ * @brief   Public interface of the c_utils test helpers.
+ *
+ * @details Declares two small arithmetic helpers, test1() and test2(), whose
+ *          operation depends on whether DYNAMIC_API_COMPILATION is defined.
+ *          They are called by main.c as a smoke test. Also defines the
+ *          platform macros PRINT_SIZE_T and C_UTILS_API (see IO_utils.h).
+ *
+ * @par Français
+ *          Interface publique des utilitaires de test de c_utils : deux petites
+ *          fonctions arithmétiques, test1() et test2(), dont l'opération dépend
+ *          de la définition de DYNAMIC_API_COMPILATION. Appelées par main.c.
+ *          Définit aussi les macros PRINT_SIZE_T et C_UTILS_API.
+ *
+ * @todo    The intended purpose of test1() and test2() is not documented.
+ *          Confirm they are scaffolding and should remain in the public API.
+ *
+ * @note    c_utils (Abyssal Engine)
+ */
 
 #ifndef INC_TST_H_
 #define INC_TST_H_
 
+/**
+ * @brief   Format fragment used to print a size_t (without the leading '%').
+ *
+ * @par Français
+ *          Fragment de format pour afficher un size_t (sans le '%' initial).
+ *
+ * @details Expands to PRIu64 or PRIu32 on Windows (64 or 32 bit), and to
+ *          "zu" elsewhere. PRIu64/PRIu32 come from <inttypes.h>, which this
+ *          header does not include.
+ *
+ * @warning On Windows, the user must include <inttypes.h> before using it.
+ */
+/**
+ * @brief   Symbol visibility and DLL import/export specifier of the API.
+ *
+ * @par Français
+ *          Spécificateur de visibilité des symboles et d'import/export DLL
+ *          de l'API publique.
+ *
+ * @details Windows: __declspec(dllexport) when C_UTILS_EXPORTS is defined
+ *          (building the DLL), __declspec(dllimport) when
+ *          DYNAMIC_API_COMPILATION is defined (using the DLL), empty otherwise
+ *          (static build). Other platforms: visibility("default").
+ */
 #ifdef _WIN32
 #	ifdef _WIN64
 #		define PRINT_SIZE_T PRIu64
@@ -22,7 +59,7 @@
 #			define C_UTILS_API __declspec(dllimport)
 #		endif
 #	else
-#		define C_UTILS_API 
+#		define C_UTILS_API
 #	endif
 #else
 #	define PRINT_SIZE_T "zu"
@@ -33,21 +70,38 @@
 extern "C"
 {
 #endif
-// - extern "C" is a linkage-specification
-// - Every compiler is required to provide "C" linkage
-// - a linkage specification shall occur only in namespace scope
-// - all function types, function names and variable names have a language linkage See Richard's Comment: Only function names and variable names with external linkage have a language linkage
-// - two function types with distinct language linkages are distinct types even if otherwise identical
-// - linkage specs nest, inner one determines the final linkage
-// - extern "C" is ignored for class members
-// - at most one function with a particular name can have "C" linkage (regardless of namespace)
-// - See Richard's comment: 'static' inside 'extern "C"' is valid; an entity so declared has internal linkage, and so does not have a language linkage
-// - Linkage from C++ to objects defined in other languages and to objects defined in C++ from other languages is implementation-defined and language-dependent. Only where the object layout strategies of two language implementations are similar enough can such linkage be achieved*/
+
 #include <stddef.h>
 
-	//int __cdecl stprintf(char ** __restrict__ _Dest,const char * __restrict__ _Format,...) __MINGW_ATTRIB_DEPRECATED_SEC_WARN;
-	C_UTILS_API int test1(int a, int b);
-	C_UTILS_API int test2(int a, int b);
+/**
+ * @brief   Add or subtract two integers depending on the build mode.
+ *
+ * @par Français
+ *          Additionne ou soustrait deux entiers selon le mode de compilation.
+ *
+ * @param[in]     a  First operand.
+ * @param[in]     b  Second operand.
+ * @return  a + b when DYNAMIC_API_COMPILATION is defined, a - b otherwise.
+ *
+ * @warning The result depends on DYNAMIC_API_COMPILATION, so static and
+ *          dynamic builds return different values.
+ */
+C_UTILS_API int test1(int a, int b);
+
+/**
+ * @brief   Multiply or divide two integers depending on the build mode.
+ *
+ * @par Français
+ *          Multiplie ou divise deux entiers selon le mode de compilation.
+ *
+ * @param[in]     a  Dividend or first factor.
+ * @param[in]     b  Divisor or second factor.
+ * @return  a * b when DYNAMIC_API_COMPILATION is defined, a / b otherwise.
+ *
+ * @warning In static builds, b == 0 causes a division by zero (undefined
+ *          behaviour).
+ */
+C_UTILS_API int test2(int a, int b);
 
 #ifdef __cplusplus
 }
