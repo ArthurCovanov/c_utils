@@ -40,8 +40,6 @@ TDIR	= bin
 
 STATIC_DIR  = $(ODIR)/static
 DYNAMIC_DIR = $(ODIR)/dynamic
-STATIC_OBJS  = $(STATIC_DIR)/IO_utils.o $(STATIC_DIR)/string_utils.o $(STATIC_DIR)/tst.o
-DYNAMIC_OBJS = $(DYNAMIC_DIR)/IO_utils.o $(DYNAMIC_DIR)/string_utils.o $(DYNAMIC_DIR)/tst.o
 
 API_MODE  ?= static
 OBJS_DIR   = $($(shell echo $(API_MODE) | tr a-z A-Z)_DIR)
@@ -121,12 +119,12 @@ $(OBJS_DIR)/tst.o: $(SDIR)/tst.c
 $(TARGET): $(OBJS)
 	mkdir -p $(LDIR)
 ifeq ($(API_MODE),static)
-	$(AR) -o $(LDIR)/$(LIBNAME_STATIC) $(STATIC_OBJS)
+	$(AR) -o $(LDIR)/$(LIBNAME_STATIC) $^
 else
 ifeq ($(UNAME_S), Linux)
-	$(GCC) $(OBJS_FLAGS) -shared -o $(LDIR)/$(LIBNAME_DYNAMIC) $(DYNAMIC_OBJS)
+	$(GCC) $(OBJS_FLAGS) -shared -o $(LDIR)/$(LIBNAME_DYNAMIC) $^
 else
-	$(GCC) $(OBJS_FLAGS) -shared -o $(LDIR)/$(LIBNAME_DYNAMIC) $(DYNAMIC_OBJS) \
+	$(GCC) $(OBJS_FLAGS) -shared -o $(LDIR)/$(LIBNAME_DYNAMIC) $^ \
 	-Wl,--out-implib,$(LDIR)/$(LIBNAME_DYNAMIC).a
 endif
 endif
