@@ -1,14 +1,50 @@
-/*************************************/
-/* Name        : c_utils.h           */
-/* Author      : Arthur Covanov      */
-/* Version     : 0.1                 */
-/* Copyright   : GPL                 */
-/* Description : Usefull tools for C */
-/*************************************/
+/**
+ * @file    IO_utils.h
+ * @brief   Public interface of the c_utils file I/O helpers.
+ *
+ * @details Currently declares no function. It defines the platform macros
+ *          PRINT_SIZE_T and C_UTILS_API, which are shared with the other
+ *          c_utils headers.
+ *
+ * @par Français
+ *          Interface publique des utilitaires d'entrée/sortie fichiers de
+ *          c_utils. Aucune fonction n'est déclarée pour le moment : le fichier
+ *          définit les macros de plateforme PRINT_SIZE_T et C_UTILS_API,
+ *          partagées avec les autres en-têtes de c_utils.
+ *
+ * @todo    No I/O function is declared yet. Confirm whether this header is a
+ *          placeholder or is expected to gain declarations.
+ *
+ * @note    c_utils (Abyssal Engine)
+ */
 
 #ifndef INC_IO_UTILS_H_
 #define INC_IO_UTILS_H_
 
+/**
+ * @brief   Format fragment used to print a size_t (without the leading '%').
+ *
+ * @par Français
+ *          Fragment de format pour afficher un size_t (sans le '%' initial).
+ *
+ * @details Expands to PRIu64 or PRIu32 on Windows (64 or 32 bit), and to
+ *          "zu" elsewhere. PRIu64/PRIu32 come from <inttypes.h>, which this
+ *          header does not include.
+ *
+ * @warning On Windows, the user must include <inttypes.h> before using it.
+ */
+/**
+ * @brief   Symbol visibility and DLL import/export specifier of the API.
+ *
+ * @par Français
+ *          Spécificateur de visibilité des symboles et d'import/export DLL
+ *          de l'API publique.
+ *
+ * @details Windows: __declspec(dllexport) when C_UTILS_EXPORTS is defined
+ *          (building the DLL), __declspec(dllimport) when
+ *          DYNAMIC_API_COMPILATION is defined (using the DLL), empty otherwise
+ *          (static build). Other platforms: visibility("default").
+ */
 #ifdef _WIN32
 #	ifdef _WIN64
 #		define PRINT_SIZE_T PRIu64
@@ -22,7 +58,7 @@
 #			define C_UTILS_API __declspec(dllimport)
 #		endif
 #	else
-#		define C_UTILS_API 
+#		define C_UTILS_API
 #	endif
 #else
 #	define PRINT_SIZE_T "zu"
@@ -33,18 +69,6 @@
 extern "C"
 {
 #endif
-// - extern "C" is a linkage-specification
-// - Every compiler is required to provide "C" linkage
-// - a linkage specification shall occur only in namespace scope
-// - all function types, function names and variable names have a language linkage See Richard's Comment: Only function names and variable names with external linkage have a language linkage
-// - two function types with distinct language linkages are distinct types even if otherwise identical
-// - linkage specs nest, inner one determines the final linkage
-// - extern "C" is ignored for class members
-// - at most one function with a particular name can have "C" linkage (regardless of namespace)
-// - See Richard's comment: 'static' inside 'extern "C"' is valid; an entity so declared has internal linkage, and so does not have a language linkage
-// - Linkage from C++ to objects defined in other languages and to objects defined in C++ from other languages is implementation-defined and language-dependent. Only where the object layout strategies of two language implementations are similar enough can such linkage be achieved*/
-
-
 
 #ifdef __cplusplus
 }
