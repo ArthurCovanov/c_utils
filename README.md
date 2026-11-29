@@ -1,4 +1,13 @@
-# c_utils
+# `libs/c_utils` — utilitaires C de base (projet Abyssal)
+
+Petite bibliothèque C réutilisable du projet : helpers de chaînes (`stprintf`,
+`is_string_in_strings_array`) et (à venir) d'entrée/sortie fichiers.
+Compilée en statique et en dynamique (`libc_utils.a`, `libc_utils.dll`) avec
+un fichier pkg-config (`c_utils.pc`). Consommée installée
+(`make install`, préfixe `C:/msys64/usr/local` par défaut). Aucune dépendance
+n'est vendored ; elle ne dépend d'aucune autre bibliothèque du projet.
+
+<!-- reste du fichier ci-dessous (template GitLab d'origine) -->
 
 ## TEST
 make debug || make release
@@ -98,4 +107,11 @@ For open source projects, say how it is licensed.
 
 ## Project status
 If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+
+---
+
+## Graphe des dépendances internes
+
+Voir [`graph.md`](graph.md) : modules de cette bibliothèque uniquement ; aucune
+dépendance vers les autres bibliothèques du projet.
 
