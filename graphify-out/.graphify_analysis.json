@@ -1,0 +1,135 @@
+{
+  "communities": {
+    "0": [
+      "inc_c_utils",
+      "inc_c_utils_io_utils",
+      "inc_c_utils_string_utils",
+      "inc_c_utils_tst",
+      "main",
+      "stddef"
+    ],
+    "1": [
+      "src_io_utils",
+      "src_string_utils",
+      "stdarg",
+      "stdio",
+      "stdlib",
+      "string"
+    ],
+    "2": [
+      "catch_amalgamated",
+      "tst_000_test_main",
+      "tst_000_test_main_000_000_all_test_cases_reside_in_other_cpp_files_empty",
+      "tst_001_test_string_utils",
+      "tst_001_test_string_utils_002_001_string_array_are_computed_pass"
+    ],
+    "3": [
+      "main_main",
+      "src_tst",
+      "src_tst_c_c_utils_api",
+      "src_tst_test1",
+      "src_tst_test2"
+    ],
+    "4": [
+      "src_string_utils_c_c_utils_api",
+      "src_string_utils_is_string_in_strings_array",
+      "src_string_utils_stprintf"
+    ]
+  },
+  "cohesion": {
+    "0": 0.4,
+    "1": 0.5333333333333333,
+    "2": 0.4,
+    "3": 0.6,
+    "4": 0.6666666666666666
+  },
+  "gods": [
+    {
+      "id": "main_main",
+      "label": "main()",
+      "degree": 4
+    },
+    {
+      "id": "src_tst_test1",
+      "label": "test1()",
+      "degree": 3
+    },
+    {
+      "id": "src_tst_test2",
+      "label": "test2()",
+      "degree": 3
+    },
+    {
+      "id": "src_string_utils_stprintf",
+      "label": "stprintf()",
+      "degree": 3
+    },
+    {
+      "id": "src_string_utils_is_string_in_strings_array",
+      "label": "is_string_in_strings_array()",
+      "degree": 2
+    },
+    {
+      "id": "tst_000_test_main_000_000_all_test_cases_reside_in_other_cpp_files_empty",
+      "label": "\"000.000: All test cases reside in other .cpp files (empty)\"",
+      "degree": 1
+    },
+    {
+      "id": "tst_001_test_string_utils_002_001_string_array_are_computed_pass",
+      "label": "\"002.001: String array are computed (pass)\"",
+      "degree": 1
+    }
+  ],
+  "surprises": [
+    {
+      "source": "main()",
+      "target": "stprintf()",
+      "source_files": [
+        "main.c",
+        "src/string_utils.c"
+      ],
+      "confidence": "INFERRED",
+      "relation": "calls",
+      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories; bridges separate communities"
+    },
+    {
+      "source": "main()",
+      "target": "test1()",
+      "source_files": [
+        "main.c",
+        "src/tst.c"
+      ],
+      "confidence": "INFERRED",
+      "relation": "calls",
+      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories"
+    },
+    {
+      "source": "main()",
+      "target": "test2()",
+      "source_files": [
+        "main.c",
+        "src/tst.c"
+      ],
+      "confidence": "INFERRED",
+      "relation": "calls",
+      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `main()` connect `Community 3` to `Community 0`, `Community 4`?",
+      "why": "High betweenness centrality (0.224) - this node is a cross-community bridge."
+    },
+    {
+      "type": "verify_inferred",
+      "question": "Are the 3 inferred relationships involving `main()` (e.g. with `stprintf()` and `test1()`) actually correct?",
+      "why": "`main()` has 3 INFERRED edges - model-reasoned connections that need verification."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `stprintf()` connect `Community 4` to `Community 1`, `Community 3`?",
+      "why": "High betweenness centrality (0.122) - this node is a cross-community bridge."
+    }
+  ]
+}
