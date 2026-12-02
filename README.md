@@ -22,7 +22,7 @@ gcc main.c -Wl,-Bdynamic `PKG_CONFIG_PATH=/usr/local/pkgconfig pkg-config --dont
 
 To make it easy for you to get started with GitLab, here's a list of recommended next steps.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+Already a pro? Just edit this README.md and make it your own. Want to make it easy? Use the template at the bottom.
 
 ## Add your files
 
@@ -112,6 +112,6 @@ If you have run out of energy or time for your project, put a note at the top of
 
 ## Graphe des dépendances internes
 
-Voir [`graph.md`](graph.md) : modules de cette bibliothèque uniquement ; aucune
+Voir `` `graph.md` `` : modules de cette bibliothèque uniquement ; aucune
 dépendance vers les autres bibliothèques du projet.
 
