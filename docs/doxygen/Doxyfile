@@ -1,0 +1,214 @@
+# Doxyfile for the c_utils library (libs/c_utils)
+# ---------------------------------------------------------------------------
+# All paths are relative to this Doxyfile (i.e. to docs/doxygen/). No
+# hard-coded absolute paths. `dot` is found through PATH (DOT_PATH empty).
+# Run:  cd docs/doxygen && doxygen Doxyfile
+# HTML output: docs/doxygen/html/  (never committed, see .gitignore)
+
+#----------------------------------------------------------------------------
+# Project related configuration options
+#----------------------------------------------------------------------------
+DOXYFILE_ENCODING      = UTF-8
+PROJECT_NAME           = "c_utils"
+PROJECT_NUMBER         =
+PROJECT_BRIEF          = "Basic C utilities of the Abyssal Engine: string helpers (stprintf, is_string_in_strings_array), file I/O helpers and test helpers (test1, test2)."
+PROJECT_LOGO           =
+OUTPUT_DIRECTORY       =
+CREATE_SUBDIRS         = NO
+ALLOW_UNICODE_NAMES    = NO
+
+OUTPUT_LANGUAGE        = English
+
+#----------------------------------------------------------------------------
+# Build related configuration options
+#----------------------------------------------------------------------------
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = NO
+EXTRACT_PACKAGE        = NO
+EXTRACT_STATIC         = YES
+EXTRACT_LOCAL_CLASSES  = YES
+EXTRACT_LOCAL_METHODS  = NO
+EXTRACT_ANON_NSPACES   = NO
+
+HIDE_UNDOC_MEMBERS     = NO
+HIDE_UNDOC_CLASSES     = NO
+HIDE_FRIEND_COMPOUNDS  = NO
+HIDE_IN_BODY_DOCS      = NO
+INTERNAL_DOCS          = NO
+HIDE_SCOPE_NAMES       = NO
+HIDE_COMPOUND_REFERENCE= NO
+SHOW_INCLUDE_FILES     = YES
+SHOW_GROUPED_MEMB_INC  = NO
+FORCE_LOCAL_INCLUDES   = NO
+INLINE_INFO            = YES
+SORT_MEMBER_DOCS       = YES
+SORT_BRIEF_DOCS        = NO
+SORT_MEMBERS_CTORS_1ST = NO
+SORT_GROUP_NAMES       = NO
+SORT_BY_SCOPE_NAME     = NO
+STRICT_PROTO_MATCHING  = NO
+
+GENERATE_TODOLIST      = YES
+GENERATE_DEPRECATEDLIST= YES
+GENERATE_BUGLIST       = YES
+GENERATE_TESTLIST      = YES
+
+#----------------------------------------------------------------------------
+# Configuration options related to the input files
+#----------------------------------------------------------------------------
+# Only the public API headers are documented (inc/), which is the scope's own
+# code. Build outputs (bin/, bld/, obj/), graphify-out/, .obsidian/, and any
+# vendored/external code are not part of INPUT and are therefore excluded.
+INPUT                  = ../../inc ../../README.md
+INPUT_ENCODING         = UTF-8
+FILE_PATTERNS          = *.h
+RECURSIVE              = YES
+EXCLUDE                =
+EXCLUDE_SYMLINKS       = NO
+EXCLUDE_PATTERNS       =
+EXCLUDE_SYMBOLS        =
+EXAMPLE_PATH           =
+EXAMPLE_PATTERNS       = *
+EXAMPLE_RECURSIVE      = NO
+IMAGE_PATH             =
+INPUT_FILTER           =
+FILTER_PATTERNS        =
+FILTER_SOURCE_PATTERNS =
+
+#----------------------------------------------------------------------------
+# Configuration options related to source browsing
+#----------------------------------------------------------------------------
+SOURCE_BROWSER         = NO
+INLINE_SOURCES         = NO
+STRIP_CODE_COMMENTS    = YES
+REFERENCES_RELATION    = NO
+REFERENCES_LINK_SOURCE = NO
+
+#----------------------------------------------------------------------------
+# Configuration options related to the alphabetical class index
+#----------------------------------------------------------------------------
+ALPHABETICAL_INDEX     = YES
+IGNORE_PREFIX          =
+
+#----------------------------------------------------------------------------
+# Configuration options related to the HTML output
+#----------------------------------------------------------------------------
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+HTML_FILE_EXTENSION    = .html
+HTML_HEADER            =
+HTML_FOOTER            =
+HTML_STYLESHEET        =
+HTML_EXTRA_STYLESHEET  =
+HTML_EXTRA_FILES       =
+HTML_COLORSTYLE_HUE    = 220
+HTML_COLORSTYLE_SAT    = 100
+HTML_COLORSTYLE_GAMMA  = 80
+HTML_DYNAMIC_SECTIONS  = NO
+HTML_INDEX_NUM_ENTRIES = 100
+GENERATE_DOCSET        = NO
+DOCSET_FEEDNAME        = "Doxygen generated docs"
+DOCSET_BUNDLE_ID       = org.abyssal.c_utils
+DOCSET_PUBLISHER_ID    = org.abyssal
+DOCSET_PUBLISHER_NAME  = Abyssal
+GENERATE_HTMLHELP      = NO
+CHM_FILE               =
+GENERATE_CHI           = NO
+CHM_INDEX_ENCODING     =
+BINARY_TOC             = NO
+TOC_EXPAND             = NO
+GENERATE_QHP           = NO
+QCH_FILE               =
+QHP_NAMESPACE          = org.abyssal.c_utils
+QHP_VIRTUAL_FOLDER     = doc
+QHP_CUST_FILTER_NAME   =
+QHP_CUST_FILTER_ATTRS  =
+QHP_SECT_FILTER_ATTRS  =
+QHG_LOCATION           =
+GENERATE_ECLIPSEHELP   = NO
+ECLIPSE_DOC_ID         = org.abyssal.c_utils
+DISABLE_INDEX          = NO
+GENERATE_TREEVIEW      = YES
+ENUM_VALUES_PER_LINE   = 4
+TREEVIEW_WIDTH         = 250
+EXT_LINKS_IN_WINDOW    = NO
+FORMULA_FONTSIZE       = 10
+USE_MATHJAX            = NO
+MATHJAX_FORMAT         = HTML-CSS
+MATHJAX_RELPATH        = https://cdn.jsdelivr.net/npm/mathjax@2
+MATHJAX_EXTENSIONS     =
+MATHJAX_CODEFILE       =
+SEARCHENGINE           = YES
+SERVER_BASED_SEARCH    = NO
+EXTERNAL_SEARCH        = NO
+SEARCHENGINE_URL       =
+EXTERNAL_SEARCH_ID     = c_utils
+EXTRA_SEARCH_MAPPINGS  =
+
+#----------------------------------------------------------------------------
+# Configuration options related to the LaTeX output
+#----------------------------------------------------------------------------
+GENERATE_LATEX         = NO
+
+#----------------------------------------------------------------------------
+# Configuration options related to the preprocessor
+#----------------------------------------------------------------------------
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = NO
+SEARCH_INCLUDES        = NO
+INCLUDE_PATH           =
+INCLUDE_FILE_PATTERNS  =
+PREDEFINED             = C_UTILS_API=
+EXPAND_AS_DEFINED      = C_UTILS_API
+SKIP_FUNCTION_MACROS   = YES
+
+#----------------------------------------------------------------------------
+# Configuration options related to domain-specific knowledge
+#----------------------------------------------------------------------------
+SHOW_USED_FILES        = YES
+SHOW_FILES             = YES
+SHOW_NAMESPACES        = NO
+FILE_VERSION_FILTER    =
+LAYOUT_FILE            =
+CITE_BIB_FILES         =
+
+#----------------------------------------------------------------------------
+# Configuration options related to warnings and progress
+#----------------------------------------------------------------------------
+QUIET                  = NO
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_DOC_ERROR      = YES
+WARN_NO_PARAMDOC       = YES
+WARN_IF_INCOMPLETE_DOC = YES
+WARN_AS_ERROR          = NO
+WARN_FORMAT            = "$file:$line: $text"
+WARN_LOGFILE           = doxygen.log
+
+#----------------------------------------------------------------------------
+# Configuration options related to the graphical diagrams
+#----------------------------------------------------------------------------
+COLLABORATION_GRAPH    = NO
+GROUP_GRAPHS           = YES
+UML_LOOK               = NO
+TEMPLATE_RELATIONS     = NO
+INCLUDE_GRAPH          = NO
+INCLUDED_BY_GRAPH      = NO
+CALL_GRAPH             = NO
+CALLER_GRAPH           = NO
+GRAPHICAL_HIERARCHY    = NO
+DIRECTORY_GRAPH        = YES
+DOT_IMAGE_FORMAT       = png
+DOT_PATH               =
+DOTFILE_DIRS           =
+DOT_GRAPH_MAX_NODES    = 50
+MAX_DOT_GRAPH_DEPTH    = 0
+GENERATE_LEGEND        = YES
+DOT_CLEANUP            = YES
+
+#----------------------------------------------------------------------------
+# Configuration options related to the main page
+#----------------------------------------------------------------------------
+# Use the scope's README as the main page (index.html landing page).
+USE_MDFILE_AS_MAINPAGE = ../../README.md

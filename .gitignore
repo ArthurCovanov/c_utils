@@ -39,3 +39,7 @@ assets/shaders/*
 **/.obsidian/workspace.json
 **/.obsidian/workspace-mobile.json
 **/.obsidian/cache
+
+# Doxygen: generated HTML and logs are never committed
+docs/doxygen/html/
+docs/doxygen/doxygen.log
