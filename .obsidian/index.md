@@ -12,7 +12,7 @@ Ce vault est dédié à `libs/c_utils`, petite bibliothèque C réutilisable du 
 | Code source | `libs/c_utils/src/`, en-têtes `libs/c_utils/inc/` |
 
 ## Graphique (généré par graphify)
-Dernier graphe connu : **80 nœuds · 98 arêtes · 7 communautés** (91% EXTRACTED, 9% INFERRED), généré le 2026-11-27, inchangé depuis (aucun fichier source modifié).
+Dernier graphe connu : **25 nœuds · 37 arêtes · 5 communautés** (92% EXTRACTED, 8% INFERRED), généré le 2026-12-01 à partir du commit `f1777617`, inchangé depuis (HEAD `f95f080` : aucun source `.c`/`.h` modifié, seul le README et la config du dépôt ont bougé).
 
 ## Liens
 - `libs/c_utils/README.md`
